@@ -1,0 +1,6 @@
+{
+  "name": "SL ENTERPRISES — Luxury Clothing & Couture Storefront",
+  "description": "Premium clothing e-commerce platform by SL Enterprises & Shauq Libaas featuring Men's, Women's, and Kids' collections, UPI QR checkout, PostgreSQL persistence, and an operations admin console.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

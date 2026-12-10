@@ -1,11 +1,39 @@
-<div align="center">
+# SL ENTERPRISES — Shauq Libaas / SL Clothing
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Full-stack clothing e-commerce platform built with **React 19**, **TypeScript**, **Tailwind CSS v4**, **Express.js**, and **PostgreSQL (Drizzle ORM)**, configured for both Node.js server hosting and **Vercel** deployment.
 
-  <h1>Built with AI Studio</h2>
+Repository: `https://github.com/AtharvBulkunde/shauq_libaas`
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Features
+- **Customer Portal (`/`)**:
+  - Product catalog with category, size, color, price, and stock filters
+  - Front & back hover preview and multi-image gallery view
+  - Customer registration, login, saved addresses, and wishlist
+  - Real Email OTP (Resend) and Mobile SMS OTP (Twilio / Fast2SMS) verification
+  - Verified UPI QR (`bulkundeatharv@oksbi`) and live Razorpay online checkout
+  - Order tracking, printable GST invoices, product reviews, and Live Customer Support Chat
+- **Private Owner Admin Portal (`/?portal=owner`)**:
+  - Strictly isolated owner authentication (customer accounts blocked with HTTP 403)
+  - Individual product & SKU variant CRUD synced live to the storefront
+  - Order fulfillment, UPI bank reconciliation, customer & enquiry management, banners/CMS editor, analytics, activity logs, and owner password rotation
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Quick Start (Local)
+```bash
+npm install
+cp .env.example .env
+# Add PostgreSQL connection variables (SQL_HOST, SQL_DB_NAME, SQL_USER, SQL_PASSWORD)
+npx drizzle-kit push --config=src/db/drizzle.config.ts
+npm run dev
+```
 
-</div>
+## Build & Test
+```bash
+npm run lint
+npm run build
+npm test
+```
+
+## Documentation
+- API Reference: [`API_DOCUMENTATION.md`](./API_DOCUMENTATION.md)
+- Database Schema & Migration: [`drizzle/0001_athens_schema.sql`](./drizzle/0001_athens_schema.sql)
+- Vercel Deployment & Testing Guide: [`DEPLOYMENT_AND_TESTING.md`](./DEPLOYMENT_AND_TESTING.md)

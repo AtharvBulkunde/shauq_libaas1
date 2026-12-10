@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --bg-canvas: #efede8;
+    --bg-surface: rgba(255, 255, 255, 0.68);
+    --bg-subtle: rgba(255, 255, 255, 0.45);
+    --text-primary: #141413;
+    --text-secondary: #57534e;
+    --border-hairline: rgba(20, 20, 19, 0.1);
+    --accent-primary: #9a5b13;
+    --accent-hover: #7c470b;
+  }
+
+  .dark {
+    --bg-canvas: #090a0d;
+    --bg-surface: rgba(22, 24, 31, 0.68);
+    --bg-subtle: rgba(255, 255, 255, 0.05);
+    --text-primary: #f4f3ef;
+    --text-secondary: #a1a1aa;
+    --border-hairline: rgba(255, 255, 255, 0.12);
+    --accent-primary: #d98a2b;
+    --accent-hover: #e59c42;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  .font-display {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .glass-nav {
+    background: rgba(252, 251, 249, 0.72);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border-bottom: 1px solid rgba(20, 20, 19, 0.08);
+    box-shadow: 0 8px 28px -16px rgba(20, 20, 19, 0.12);
+  }
+
+  .dark .glass-nav {
+    background: rgba(14, 15, 20, 0.72);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.65);
+  }
+
+  .glass-panel {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.72), rgba(248, 247, 244, 0.52));
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    box-shadow:
+      0 12px 32px -16px rgba(20, 20, 19, 0.14),
+      0 0 0 1px rgba(20, 20, 19, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .dark .glass-panel {
+    background: linear-gradient(145deg, rgba(28, 30, 38, 0.68), rgba(16, 18, 24, 0.56));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 14px 36px -14px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  .glass-modal {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.86), rgba(246, 245, 241, 0.76));
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+      0 28px 64px -18px rgba(18, 18, 17, 0.28),
+      0 0 0 1px rgba(20, 20, 19, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  .dark .glass-modal {
+    background: linear-gradient(155deg, rgba(24, 26, 34, 0.88), rgba(14, 16, 21, 0.8));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 28px 68px -16px rgba(0, 0, 0, 0.82),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-subtle {
+    background: rgba(255, 255, 255, 0.46);
+    border: 1px solid rgba(20, 20, 19, 0.08);
+  }
+
+  .dark .glass-subtle {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .glass-input {
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(20, 20, 19, 0.15);
+    color: #141413;
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .glass-input:focus {
+    outline: none;
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(20, 20, 19, 0.55);
+  }
+
+  .dark .glass-input {
+    background: rgba(12, 13, 18, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #f4f3ef;
+  }
+
+  .dark .glass-input:focus {
+    background: rgba(20, 22, 29, 0.84);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
